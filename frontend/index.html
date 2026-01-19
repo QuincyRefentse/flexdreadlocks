@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexDreadlocks | Professional Dreadlock Salon</title>
+    <meta name="description" content="Premium dreadlock services, maintenance, and styling by certified locticians">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- FullCalendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">✸</span>
+                <span class="logo-text">Flex<span class="logo-highlight">Dreadlocks</span></span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#artists">Our Artists</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#booking" class="booking-nav-link">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#booking" class="btn btn-primary">Book Appointment</a>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Professional <span class="highlight">Dreadlock</span> Care & Styling</h1>
+                <p class="hero-subtitle">Expert locticians providing premium dreadlock installation, maintenance, and creative styling for all hair types.</p>
+                <div class="hero-actions">
+                    <a href="#booking" class="btn btn-primary btn-large">Book Your Session</a>
+                    <a href="#services" class="btn btn-secondary btn-large">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Book Your Appointment</h2>
+                <p class="section-subtitle">Select a service, choose your artist, and pick a date & time</p>
+            </div>
+            
+            <div class="booking-container">
+                <!-- Step 1: Service Selection -->
+                <div class="booking-step active" id="step1">
+                    <h3>1. Select Service</h3>
+                    <div class="services-grid" id="servicesGrid">
+                        <!-- Services loaded via JavaScript -->
+                    </div>
+                    <button class="btn btn-next" onclick="nextStep(2)">Next: Choose Artist</button>
+                </div>
+                
+                <!-- Step 2: Artist Selection -->
+                <div class="booking-step" id="step2">
+                    <h3>2. Choose Your Loctician</h3>
+                    <div class="artists-grid" id="artistsGrid">
+                        <!-- Artists loaded via JavaScript -->
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn btn-back" onclick="prevStep(1)">Back</button>
+                        <button class="btn btn-next" onclick="nextStep(3)">Next: Select Date & Time</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Calendar & Time Selection -->
+                <div class="booking-step" id="step3">
+                    <h3>3. Select Date & Time</h3>
+                    <div class="calendar-container">
+                        <div id="calendar"></div>
+                        <div class="time-selection">
+                            <h4>Available Time Slots</h4>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Time slots loaded via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-buttons">
+                        <button class="btn btn-back" onclick="prevStep(2)">Back</button>
+                        <button class="btn btn-next" onclick="nextStep(4)">Next: Your Details</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Customer Details -->
+                <div class="booking-step" id="step4">
+                    <h3>4. Your Information</h3>
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="hairLength">Current Hair Length</label>
+                                <select id="hairLength" name="hairLength">
+                                    <option value="">Select length</option>
+                                    <option value="short">Short (1-3 inches)</option>
+                                    <option value="medium">Medium (4-7 inches)</option>
+                                    <option value="long">Long (8+ inches)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Special Requests or Notes</label>
+                            <textarea id="notes" name="notes" rows="4" placeholder="Any specific styling preferences, allergies, or concerns..."></textarea>
+                        </div>
+                        
+                        <!-- Booking Summary -->
+                        <div class="booking-summary">
+                            <h4>Booking Summary</h4>
+                            <div class="summary-details">
+                                <p><strong>Service:</strong> <span id="summaryService">Not selected</span></p>
+                                <p><strong>Artist:</strong> <span id="summaryArtist">Not selected</span></p>
+                                <p><strong>Date & Time:</strong> <span id="summaryDateTime">Not selected</span></p>
+                                <p><strong>Duration:</strong> <span id="summaryDuration">-</span></p>
+                                <p><strong>Price:</strong> <span id="summaryPrice">$0.00</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-buttons">
+                            <button type="button" class="btn btn-back" onclick="prevStep(3)">Back</button>
+                            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 5: Confirmation -->
+                <div class="booking-step" id="step5">
+                    <div class="confirmation">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Booking Confirmed!</h3>
+                        <p>Your appointment has been scheduled successfully.</p>
+                        <div class="confirmation-details">
+                            <p><strong>Confirmation #:</strong> <span id="confirmationNumber">LD-2023-001</span></p>
+                            <p><strong>Date & Time:</strong> <span id="confirmationDateTime">Loading...</span></p>
+                            <p>You will receive an email confirmation shortly.</p>
+                        </div>
+                        <div class="confirmation-actions">
+                            <button class="btn btn-primary" onclick="window.print()">Print Confirmation</button>
+                            <button class="btn btn-secondary" onclick="newBooking()">Book Another</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <!-- Will be added -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FlexDreadlocks</h3>
+                    <p>Professional dreadlock services since 2015. Certified locticians providing premium care for all hair types.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Salon Street, Hair City</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@Flexdreadlocks.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Hours</h4>
+                    <p>Monday - Friday: 9am - 7pm</p>
+                    <p>Saturday: 10am - 5pm</p>
+                    <p>Sunday: 12pm - 4pm</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/validation.js"></script>
+</body>
+</html>
